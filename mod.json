@@ -1,0 +1,22 @@
+{
+  "geode": "6.0.0",
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091",
+    "mac": "2.2091",
+    "ios": "2.2091"
+  },
+  "version": "v1.0.0",
+  "id": "yourname.high-textures",
+  "name": "High Textures",
+  "developer": "YourName",
+  "description": "Downloads and installs high (UHD) textures for devices that don't have them.",
+  "settings": {
+    "pack-url": {
+      "type": "string",
+      "name": "Texture pack URL",
+      "description": "Direct link to a .zip with the -uhd textures",
+      "default": "https://github.com/YourName/high-textures-pack/releases/latest/download/uhd.zip"
+    }
+  }
+}

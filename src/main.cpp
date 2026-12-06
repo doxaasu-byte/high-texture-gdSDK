@@ -15,6 +15,7 @@ static asp::fs::Path texDir() {
 // Подключаем папку с текстурами при каждом запуске игры
 $on_mod(Loaded) {
     if (Mod::get()->getSavedValue<bool>("installed", false)) {
+        CCFileUtils::get()->addPriorityPath((texDir() / "Resources").string().c_str());
         CCFileUtils::get()->addPriorityPath(texDir().string().c_str());
     }
 }

@@ -59,18 +59,25 @@ static void startDownload() {
 }
 
 class $modify(HTMenuLayer, MenuLayer) {
+    void showPrompt(float) {
+        if (!this->getParent()) return;
+        createQuickPopup(
+            "High Textures",
+            "Установить High текстуры? Потребуется скачать файлы.",
+            "Позже", "Установить",
+            [](FLAlertLayer*, bool install) {
+                if (install) startDownload();
+            }
+        );
+    }
+
     bool init() {
         if (!MenuLayer::init()) return false;
 
-        if (!Mod::get()->getSavedValue<bool>("installed", false)) {
-            createQuickPopup(
-                "High Textures",
-                "Установить High текстуры? Потребуется скачать файлы.",
-                "Позже", "Установить",
-                [](FLAlertLayer*, bool install) {
-                    if (install) startDownload();
-                }
-            );
+        static bool s_asked = false;
+        if (!s_asked && !Mod::get()->getSavedValue<bool>("installed", false)) {
+            s_asked = true;
+            this->scheduleOnce(schedule_selector(HTMenuLayer::showPrompt), 1.0f);
         }
         return true;
     }

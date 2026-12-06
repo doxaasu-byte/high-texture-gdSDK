@@ -27,7 +27,6 @@ static Result<> installPack(web::WebResponse& resp) {
     GEODE_UNWRAP(resp.into(zip));
     GEODE_UNWRAP_INTO(auto unzip, file::Unzip::create(zip));
     GEODE_UNWRAP(unzip.extractAllTo(texDir()));
-    (void) asp::fs::removeFile(zip);
     return Ok();
 }
 
